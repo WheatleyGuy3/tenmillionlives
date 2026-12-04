@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Ten Million Lives</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: white;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #torres {
+            max-width: 90vw;
+            max-height: 80vh;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <img id="torres"
+         src="torres.jpg"
+         alt="Matias Torres"
+         draggable="false"
+         role="button"
+         tabindex="0">
+
+    <footer>
+        Affiliated with the Alicorn Crew*<br>
+        *Not affiliated with Bandai Namco or Project ACES.
+    </footer>
+
+    <script>
+        let currentAudio;
+
+        function torresSpeak() {
+            const rng = Math.floor(Math.random() * 10) + 1;
+            let clip;
+
+            if (rng <= 7) {
+                clip = 2; // Salvation
+            } else if (rng === 8) {
+                clip = 4; // One million lives
+            } else if (rng === 9) {
+                clip = 1; // Bedsheets rant
+            } else {
+                clip = 3; // Final dialogue
+            }
+
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            }
+
+            currentAudio = new Audio(
+                `audio/clip-${clip}.m4a`
+            );
+
+            currentAudio.play().catch(console.error);
+        }
+
+        const torres = document.getElementById("torres");
+
+        torres.addEventListener("click", torresSpeak);
+
+        torres.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                torresSpeak();
+            }
+        });
+    </script>
+
+</body>
+</html>
